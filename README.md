@@ -1,8 +1,7 @@
 # MIDI to Sonar
 
 Windows WPF application that controls the **SteelSeries GG Sonar classic mixer**
-with a MIDI controller through Sonar's local loopback HTTP API. It does not use
-UI automation, code injection, game hooks or screen coordinates. The optional
+with a MIDI controller through Sonar's local loopback HTTP API. Sonar controls use the local API. PocketDeck can also send keyboard shortcuts and media keys to Windows. The optional
 Discord Stream Auto-Mute feature uses Windows Core Audio for one narrowly
 selected playback session; MIDI mixer control continues to use Sonar HTTP.
 
@@ -15,6 +14,26 @@ The installer is currently unsigned, so Windows SmartScreen may ask for manual
 confirmation. Settings, MIDI mappings and logs remain local in
 `%LOCALAPPDATA%\SonarMidiController` and are not included in the repository or
 release.
+
+## PocketDeck phone controls
+
+PocketDeck starts **OFF**. Switch it **ON** in the main window or tray menu,
+then click **Apri editor**. Choose **Collega telefono** and scan the single-use
+QR code or enter the eight-digit code on your phone. Use the same trusted home
+network. The Windows app must remain running. Turning the server **OFF** closes
+its listeners and keeps MIDI control active. Closing the main window hides it
+in the tray and leaves the selected server state unchanged.
+
+The PC editor supports profiles, custom images, shortcuts, files, websites
+and media keys. The phone can activate saved actions and adjust six Sonar
+channels. Layouts and trusted devices are kept in `%LOCALAPPDATA%\PocketDeck`,
+including those from the standalone version. Exit standalone PocketDeck before
+starting the integrated server. Use **Revoca tutti gli accessi** to unpair devices.
+
+The editor runs on loopback. The phone connects over unencrypted HTTP on the
+selected local IPv4 network, TCP port 48731. Only enable it on trusted networks.
+If needed, allow the installed application through Windows Firewall only for
+the home subnet. Never forward this port to the internet.
 
 ## Verified environment
 

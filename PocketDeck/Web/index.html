@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1016"><meta name="apple-mobile-web-app-capable" content="yes"><title>PocketDeck</title><link rel="stylesheet" href="/style.css?v=023"><script defer src="/icons.js"></script><script defer src="/app.js?v=021"></script></head>
+<body>
+<div id="gate"><div class="mark"><i></i><i></i><i></i><i></i></div><h2>PocketDeck</h2><p id="gateMsg">Connessione al PC…</p>
+<button id="retry" hidden>Riprova</button><form id="login" hidden><label>Codice di collegamento<input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{8}" placeholder="00000000" id="pin" required></label>
+<button class="primary wide" type="submit">Collega e ricorda</button>
+<small>In PocketDeck sul PC premi <strong>Collega telefono</strong>. Inserisci qui le 8 cifre sotto il QR.</small></form></div>
+<main hidden>
+<header>
+<div class="brand"><div class="mark"><i></i><i></i><i></i><i></i></div>PocketDeck</div>
+<span id="status" class="pill">Connesso</span>
+<div class="spacer"></div>
+<button id="pair" class="primary desktop"><b data-i="qr-code"></b>Collega telefono</button>
+<button id="full" title="Schermo intero" aria-label="Schermo intero"><b data-i="maximize"></b></button>
+<button id="exit" class="desktop" title="Spegni il server PocketDeck" aria-label="Spegni server"><b data-i="power"></b></button>
+</header>
+<section id="workspace">
+<section id="board">
+<nav><div id="tabs"></div><button id="add" class="desktop" title="Nuovo profilo"><b data-i="plus"></b></button><button id="profile" class="desktop" title="Impostazioni profilo e griglia"><b data-i="settings-2"></b></button><div class="spacer"></div><button id="edit" class="desktop"><b data-i="pencil"></b>Modifica</button></nav>
+<div id="tiles"></div><section id="mixer" hidden aria-label="Mixer Sonar"></section>
+<footer><span id="sonar"><b data-i="audio-lines"></b><span>Sonar</span></span><div class="spacer"></div><span id="count" class="desktop"></span><span id="tip"></span></footer>
+</section>
+<aside hidden>
+<div class="row"><h2 id="keyTitle">Tasto</h2><div class="spacer"></div><button id="clear" title="Svuota tasto"><b data-i="trash-2"></b></button></div>
+<div id="fields">
+<label>Nome<input id="label" maxlength="36" placeholder="Nome del tasto"></label>
+<label>Azione<select id="kind"></select></label>
+<div id="params"><div class="row"><input id="value" autocomplete="off"><button id="browse" title="Sfoglia"><b data-i="folder-open"></b></button></div><select id="choice"></select><div id="macro"><div class="row"><button id="record">Registra</button><button id="resetKeys">Cancella</button></div><small id="sequence"></small></div></div>
+<label>Colore</label><div id="colors"></div>
+<div class="row"><label>Icona</label><div class="spacer"></div><button id="upload"><b data-i="image"></b>Immagine</button><input type="file" hidden accept="image/png,image/jpeg,image/webp,image/gif" id="file"></div>
+<div id="icons"></div>
+</div>
+<div class="row actions"><button id="cancel">Annulla</button><button class="primary" id="save"><b data-i="check"></b>Salva</button></div>
+</aside>
+</section>
+</main>
+<dialog id="pairing">
+<div class="row"><h2>Collega telefono</h2><div class="spacer"></div><button data-close><b data-i="x"></b></button></div>
+<p>Connettiti allo stesso Wi-Fi del PC e inquadra il codice con la fotocamera.</p>
+<div id="qr"></div><div id="pinBox"><small>Dall’icona Home inserisci questo codice</small><strong id="code"></strong></div><p id="expiry"></p>
+<div class="row"><button id="renew"><b data-i="refresh-cw"></b>Nuovo QR</button><button id="copy"><b data-i="copy"></b>Copia link</button></div>
+<small>Usa solo una rete fidata. Il traffico HTTP locale non è cifrato. I dispositivi restano autorizzati fino alla revoca.</small>
+<button class="wide" id="revoke">Revoca tutti gli accessi</button>
+</dialog>
+<dialog id="settings"><div class="row"><h2>Profilo e griglia</h2><div class="spacer"></div><button data-close><b data-i="x"></b></button></div>
+<label>Nome del profilo<input id="pageName" maxlength="24"></label>
+<div class="row"><label>Colonne<select id="cols"></select></label><label>Righe<select id="rows"></select></label></div>
+<small>La griglia vale per tutti i profili. Riducendola rimuovi gli ultimi tasti di ogni pagina.</small>
+<div class="row"><button id="deletePage">Elimina</button><div class="spacer"></div><button class="primary" id="applyGrid">Conferma</button></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>

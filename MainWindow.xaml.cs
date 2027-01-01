@@ -40,7 +40,7 @@ public partial class MainWindow : Window
     private Dictionary<SonarChannel, TextBlock> _volumeMappingLabels = null!;
     private Dictionary<SonarChannel, TextBlock> _muteMappingLabels = null!;
     private WidgetWindow? _widgetWindow;
-    private SonarSnapshot? _lastSnapshot;
+    private volatile SonarSnapshot? _lastSnapshot;
     private bool _uiReady;
     private bool _suppressUiEvents;
     private bool? _connected;
@@ -52,6 +52,9 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         Title = RuntimeProfile.DisplayName;
+        _deckDirectory = dataDirectory is null
+            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PocketDeck")
+            : Path.Combine(dataDirectory, "PocketDeck");
         CreditsText.Text = $"© SimoWork {DateTime.Now.Year}";
 
         var effectiveDataDirectory = dataDirectory ?? RuntimeProfile.DataDirectory;
@@ -91,6 +94,7 @@ public partial class MainWindow : Window
 
         _trayMenu = new Forms.ContextMenuStrip();
         _trayMenu.Items.Add("Apri", null, (_, _) => ShowFromTray());
+        _phoneMenu = _trayMenu.Items.Add("PocketDeck · OFF", null, PhoneToggle_Click);
         _trayMenu.Items.Add(new Forms.ToolStripSeparator());
         _trayMenu.Items.Add("Esci", null, (_, _) => ExitFromTray());
 
@@ -243,6 +247,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
+            _lastSnapshot = null;
             SetConnectionStatus(false, ex.Message);
         }
         finally
@@ -673,6 +678,7 @@ public partial class MainWindow : Window
         }
         _closed = true;
         _pollTimer.Stop();
+        ShutdownPocketDeck();
         _discordAutoMute.Dispose();
         _midiRouter.VolumeChanged -= OnMidiVolumeChanged;
         _widgetWindow?.CloseForApplicationExit();

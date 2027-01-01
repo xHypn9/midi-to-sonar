@@ -8,15 +8,22 @@
     <Nullable>enable</Nullable>
     <AssemblyName>SteelSeriesSonarMidiController</AssemblyName>
     <RootNamespace>SonarMidiController.App</RootNamespace>
-    <Version Condition="'$(DiagnosticBuild)' != 'true'">1.3.7</Version>
-    <Version Condition="'$(DiagnosticBuild)' == 'true'">1.3.7-diagnostic.1</Version>
-    <AssemblyVersion>1.3.7.0</AssemblyVersion>
-    <FileVersion Condition="'$(DiagnosticBuild)' != 'true'">1.3.7.0</FileVersion>
-    <FileVersion Condition="'$(DiagnosticBuild)' == 'true'">1.3.7.1</FileVersion>
+    <Version Condition="'$(DiagnosticBuild)' != 'true'">1.3.8</Version>
+    <Version Condition="'$(DiagnosticBuild)' == 'true'">1.3.8-diagnostic.1</Version>
+    <AssemblyVersion>1.3.8.0</AssemblyVersion>
+    <FileVersion Condition="'$(DiagnosticBuild)' != 'true'">1.3.8.0</FileVersion>
+    <FileVersion Condition="'$(DiagnosticBuild)' == 'true'">1.3.8.1</FileVersion>
     <DefineConstants Condition="'$(DiagnosticBuild)' == 'true'">$(DefineConstants);DIAGNOSTIC_BUILD</DefineConstants>
     <ApplicationIcon>Assets\MidiToSonar.ico</ApplicationIcon>
     <DefaultItemExcludes>$(DefaultItemExcludes);src\**;tests\**;tools\**</DefaultItemExcludes>
   </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <EmbeddedResource Include="PocketDeck\Web\*" LogicalName="PocketDeck.Web.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="PocketDeck\*LICENSE.txt" />
+    <InternalsVisibleTo Include="SonarController.Tests" />
+  </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\MidiToSonar.ico" />
   </ItemGroup>

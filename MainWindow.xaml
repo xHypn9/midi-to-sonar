@@ -73,13 +73,22 @@
                            Foreground="#9CA3AF" />
             </StackPanel>
 
-            <Button Grid.Column="1"
-                    Content="Settings"
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="PocketDeck" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                <Button x:Name="PhoneToggle" Content="OFF" Width="75" Height="36"
+                        ToolTip="Avvia il server per il telefono sulla rete locale"
+                        AutomationProperties.Name="PocketDeck OFF"
+                        Click="PhoneToggle_Click"/>
+                <Button x:Name="PhoneEditor" Content="Apri editor" Height="36" IsEnabled="False"
+                        ToolTip="Apri la griglia e collega il telefono"
+                        Click="PhoneEditor_Click"/>
+                <Button Content="Settings"
                     Width="124"
                     Height="36"
                     Margin="24,0"
                     VerticalAlignment="Center"
                     Click="SettingsButton_Click" />
+            </StackPanel>
 
             <TextBlock x:Name="CreditsText"
                        Grid.Column="2"

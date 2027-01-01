@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$OutputDirectory = "",
-    [string]$ProductVersion = "1.3.7"
+    [string]$ProductVersion = "1.3.8"
 )
 
 $ErrorActionPreference = "Stop"
